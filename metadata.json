@@ -1,0 +1,6 @@
+{
+  "name": "Ruang Rawamangun",
+  "description": "Platform akademik terintegrasi untuk mengelola informasi kelas, berbagi materi belajar, mencari kelompok tugas, dan melakukan bimbingan dosen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
