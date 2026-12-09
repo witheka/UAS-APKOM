@@ -71,7 +71,7 @@ export function FeaturesSection() {
               <div className="relative w-full max-w-[360px] rounded-[2.5rem] bg-[#FBF7E9] p-6 sm:p-8 border border-[#173F20]/10">
                 <BerandaPhoneMockup interactive />
                 <p className="mt-4 text-center text-xs font-medium text-[#477A35]">
-                  Coba klik tombol status kelas & tanggal kalender di atas
+                  Tampilan Beranda Ruang Rawamangun
                 </p>
               </div>
             </motion.div>
@@ -167,7 +167,7 @@ export function FeaturesSection() {
               <div className="relative w-full max-w-[360px] rounded-[2.5rem] bg-[#FFFDF5] p-6 sm:p-8 border border-[#173F20]/10">
                 <PeerStudyPhoneMockup interactive />
                 <p className="mt-4 text-center text-xs font-medium text-[#477A35]">
-                  Klik tab Catatan, Ringkasan, Flashcard, atau Forum di layar
+                  Tampilan Peer Study & Review Exchange
                 </p>
               </div>
             </motion.div>
@@ -189,7 +189,7 @@ export function FeaturesSection() {
               <div className="relative w-full max-w-[360px] rounded-[2.5rem] bg-[#FFFDF5] p-6 sm:p-8 border border-[#173F20]/10">
                 <MatchmakerPhoneMockup interactive />
                 <p className="mt-4 text-center text-xs font-medium text-[#477A35]">
-                  Coba beralih antara Cari Kelompok & Bimbingan Dosen
+                  Tampilan Consultation & Group Matchmaker
                 </p>
               </div>
             </motion.div>

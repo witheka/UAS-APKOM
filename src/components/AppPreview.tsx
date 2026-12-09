@@ -162,7 +162,7 @@ export function AppPreview({ activeTab, onChangeTab }: AppPreviewProps) {
                 {detail && (
                   <div className="lg:col-span-7 space-y-6">
                     <div className="space-y-3">
-                      <p className="text-sm font-bold text-[#477A35]">Pratinjau Interaktif</p>
+                      <p className="text-sm font-bold text-[#477A35]">Pratinjau Layar Aplikasi</p>
                       <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#173F20]">
                         {detail.title}
                       </h3>
@@ -183,7 +183,7 @@ export function AppPreview({ activeTab, onChangeTab }: AppPreviewProps) {
                     </div>
 
                     <p className="text-xs font-medium text-[#477A35]">
-                      Tip: Anda dapat berinteraksi langsung dengan tombol di dalam layar smartphone di samping.
+                      Pilih tab di atas untuk melihat tampilan lengkap fitur Beranda, Peer Study, atau Group Matchmaker.
                     </p>
                   </div>
                 )}

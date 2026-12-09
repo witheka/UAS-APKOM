@@ -26,7 +26,7 @@ export function Footer() {
               onClick={(e) => handleNavClick(e, '#beranda')}
               className="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#477A35] rounded-lg"
             >
-              <LeafBrandMark className="h-8 w-8" />
+              <LeafBrandMark className="h-10 w-10" />
               <span className="font-display text-lg font-extrabold text-[#173F20]">
                 Ruang Rawamangun
               </span>
@@ -62,7 +62,7 @@ export function Footer() {
           {/* Tim Pengembang & Contact */}
           <div className="md:col-span-4 space-y-5">
             <div className="space-y-2.5">
-              <p className="font-display text-sm font-bold text-[#173F20]">Tim Pengembang</p>
+              <p className="font-display text-sm font-bold text-[#173F20]">Tim Pengembang (Tim 3)</p>
               <ul className="grid grid-cols-1 gap-y-1.5 sm:grid-cols-2 sm:gap-x-4 text-sm text-[#263326]/80">
                 {DEVELOPER_TEAM.map((member) => (
                   <li key={member}>{member}</li>

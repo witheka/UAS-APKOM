@@ -2,26 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { APP_CONFIG, NAV_ITEMS } from '../config/appConfig';
 
-export function LeafBrandMark({ className = 'h-7 w-7' }: { className?: string }) {
+export function LeafBrandMark({ className = 'h-9 w-9' }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      <rect width="40" height="40" rx="11" fill="#173F20" />
-      <path
-        d="M29 11C20 11 13 16 11.5 26.5C17.2 26.5 22.8 23.2 26.5 18C22 20.5 17.2 22.5 14 23.8C16 18 21 14.2 29 11Z"
-        fill="#A8B98A"
-      />
-      <path
-        d="M29 11C24 17.5 18.2 24.5 11.5 29"
-        stroke="#F5E99A"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-    </svg>
+    <img
+      src="/logo-emblem.png"
+      alt="Logo Ruang Rawamangun"
+      referrerPolicy="no-referrer"
+      className={`object-contain shrink-0 ${className}`}
+    />
   );
 }
 
@@ -76,7 +64,7 @@ export function Navbar() {
           onClick={(e) => handleNavClick(e, '#beranda')}
           className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#477A35] rounded-lg"
         >
-          <LeafBrandMark className="h-8 w-8 shrink-0" />
+          <LeafBrandMark className="h-9 w-9 shrink-0" />
           <span className="font-display text-lg font-extrabold tracking-tight text-[#173F20]">
             Ruang Rawamangun
           </span>

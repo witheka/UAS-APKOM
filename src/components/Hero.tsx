@@ -110,7 +110,7 @@ export function Hero({ onSelectPreview }: HeroProps) {
               </div>
               <div>
                 <p className="text-xs font-bold text-[#173F20]">Kelas On Time</p>
-                <p className="text-[11px] text-[#263326]/70">Statistika · R. 304</p>
+                <p className="text-[11px] text-[#263326]/70">Pengantar Komunikasi · R. 305</p>
               </div>
             </div>
 
@@ -130,7 +130,7 @@ export function Hero({ onSelectPreview }: HeroProps) {
             </div>
 
             {/* 3-Screen Composition */}
-            <div className="relative mx-auto flex max-w-[580px] flex-col items-center gap-6 sm:block sm:h-[520px] lg:h-[540px]">
+            <div className="relative mx-auto flex max-w-[580px] flex-col items-center gap-6 sm:block sm:h-[560px] lg:h-[580px]">
               {/* Screen 2 (Left): Peer Study */}
               <div
                 onClick={() => onSelectPreview('peer-study')}
