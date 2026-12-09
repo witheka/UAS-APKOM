@@ -2,13 +2,11 @@ import { useState } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 
+import { APP_CONFIG } from '../config/appConfig';
+
 const CTA_IMAGE_SRC = '/src/assets/images/cta_campus_growth_1796739235758.jpg';
 
-interface CTASectionProps {
-  onTryApp: () => void;
-}
-
-export function CTASection({ onTryApp }: CTASectionProps) {
+export function CTASection() {
   const [imgError, setImgError] = useState(false);
 
   const scrollToFeatures = () => {
@@ -57,14 +55,13 @@ export function CTASection({ onTryApp }: CTASectionProps) {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <button
-                type="button"
-                onClick={onTryApp}
+              <a
+                href={APP_CONFIG.appUrl}
                 className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-xl bg-[#F5E99A] px-7 py-3.5 text-base font-bold text-[#173F20] shadow-lg hover:bg-[#f8efaf] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5E99A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#173F20]"
               >
                 <span>Coba Aplikasi Sekarang</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </a>
 
               <button
                 type="button"

@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
-import { NAV_ITEMS } from '../config/appConfig';
-
-interface NavbarProps {
-  onTryApp: () => void;
-}
+import { APP_CONFIG, NAV_ITEMS } from '../config/appConfig';
 
 export function LeafBrandMark({ className = 'h-7 w-7' }: { className?: string }) {
   return (
@@ -29,7 +25,7 @@ export function LeafBrandMark({ className = 'h-7 w-7' }: { className?: string })
   );
 }
 
-export function Navbar({ onTryApp }: NavbarProps) {
+export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('beranda');
@@ -118,14 +114,13 @@ export function Navbar({ onTryApp }: NavbarProps) {
 
         {/* Zone 3: Primary Action + Mobile Hamburger */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onTryApp}
+          <a
+            href={APP_CONFIG.appUrl}
             className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-[#173F20] px-5 py-2.5 text-sm font-semibold text-[#FFFDF5] hover:bg-[#23582f] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#477A35] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF7E9]"
           >
             <span>Coba Aplikasi</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </a>
 
           <button
             type="button"
@@ -153,17 +148,14 @@ export function Navbar({ onTryApp }: NavbarProps) {
                 {item.label}
               </a>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onTryApp();
-              }}
+            <a
+              href={APP_CONFIG.appUrl}
+              onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#173F20] px-5 py-3 text-sm font-semibold text-[#FFFDF5] hover:bg-[#23582f] transition-colors cursor-pointer"
             >
               <span>Coba Aplikasi</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+            </a>
           </nav>
         </div>
       )}

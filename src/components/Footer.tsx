@@ -1,5 +1,6 @@
 import React from 'react';
-import { NAV_ITEMS } from '../config/appConfig';
+import { Mail } from 'lucide-react';
+import { APP_CONFIG, DEVELOPER_TEAM, NAV_ITEMS } from '../config/appConfig';
 import { LeafBrandMark } from './Navbar';
 
 export function Footer() {
@@ -19,7 +20,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
           {/* Brand & Description */}
-          <div className="md:col-span-6 space-y-4">
+          <div className="md:col-span-5 space-y-4">
             <a
               href="#beranda"
               onClick={(e) => handleNavClick(e, '#beranda')}
@@ -39,10 +40,10 @@ export function Footer() {
           </div>
 
           {/* Navigation Mirror */}
-          <div className="md:col-span-6 md:flex md:justify-end">
+          <div className="md:col-span-3">
             <nav aria-label="Navigasi footer" className="space-y-3">
               <p className="font-display text-sm font-bold text-[#173F20]">Navigasi</p>
-              <ul className="grid grid-cols-2 gap-x-8 gap-y-2.5 sm:flex sm:flex-wrap sm:gap-6">
+              <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 md:grid-cols-1">
                 {NAV_ITEMS.map((item) => (
                   <li key={item.id}>
                     <a
@@ -56,6 +57,29 @@ export function Footer() {
                 ))}
               </ul>
             </nav>
+          </div>
+
+          {/* Tim Pengembang & Contact */}
+          <div className="md:col-span-4 space-y-5">
+            <div className="space-y-2.5">
+              <p className="font-display text-sm font-bold text-[#173F20]">Tim Pengembang</p>
+              <ul className="grid grid-cols-1 gap-y-1.5 sm:grid-cols-2 sm:gap-x-4 text-sm text-[#263326]/80">
+                {DEVELOPER_TEAM.map((member) => (
+                  <li key={member}>{member}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-1.5">
+              <p className="font-display text-sm font-bold text-[#173F20]">Contact</p>
+              <a
+                href={`mailto:${APP_CONFIG.contactEmail}`}
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#477A35] hover:text-[#173F20] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#477A35] rounded"
+              >
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{APP_CONFIG.contactEmail}</span>
+              </a>
+            </div>
           </div>
         </div>
 

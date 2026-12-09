@@ -1,5 +1,6 @@
 import { ArrowRight, BookOpenCheck, CalendarCheck2, CheckCircle2, Sprout } from 'lucide-react';
 import { motion } from 'motion/react';
+import { APP_CONFIG } from '../config/appConfig';
 import {
   BerandaPhoneMockup,
   MatchmakerPhoneMockup,
@@ -9,11 +10,10 @@ import {
 export type PreviewTabId = 'beranda' | 'peer-study' | 'matchmaker';
 
 interface HeroProps {
-  onTryApp: () => void;
   onSelectPreview: (tab: PreviewTabId) => void;
 }
 
-export function Hero({ onTryApp, onSelectPreview }: HeroProps) {
+export function Hero({ onSelectPreview }: HeroProps) {
   const scrollToFeatures = () => {
     const el = document.getElementById('fitur');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -68,14 +68,13 @@ export function Hero({ onTryApp, onSelectPreview }: HeroProps) {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-1">
-              <button
-                type="button"
-                onClick={onTryApp}
+              <a
+                href={APP_CONFIG.appUrl}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-[#173F20] px-7 py-3.5 text-sm sm:text-base font-semibold text-[#FFFDF5] shadow-[0_10px_25px_-10px_rgba(23,63,32,0.5)] hover:bg-[#23582f] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#477A35] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF7E9]"
               >
                 <span>Coba Aplikasi</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </a>
 
               <button
                 type="button"

@@ -7,7 +7,6 @@ import { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { MotionConfig } from 'motion/react';
 import { AboutSection } from './components/AboutSection';
-import { AppLaunchModal } from './components/AppLaunchModal';
 import { AppPreview, type ExtendedPreviewTab } from './components/AppPreview';
 import { CTASection } from './components/CTASection';
 import { FeaturesSection } from './components/FeaturesSection';
@@ -16,11 +15,9 @@ import { Hero, type PreviewTabId } from './components/Hero';
 import { HowItWorks } from './components/HowItWorks';
 import { Navbar } from './components/Navbar';
 import { ProblemSection } from './components/ProblemSection';
-import { APP_CONFIG } from './config/appConfig';
 
 export default function App() {
   const [previewTab, setPreviewTab] = useState<ExtendedPreviewTab>('beranda');
-  const [launchModalOpen, setLaunchModalOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
@@ -30,15 +27,6 @@ export default function App() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  const handleTryApp = () => {
-    const trimmed = APP_CONFIG.appUrl.trim();
-    if (trimmed && /^https?:\/\//i.test(trimmed)) {
-      window.location.assign(trimmed);
-      return;
-    }
-    setLaunchModalOpen(true);
-  };
 
   const handleSelectHeroPreview = (tab: PreviewTabId) => {
     setPreviewTab(tab);
@@ -55,25 +43,19 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen overflow-x-hidden bg-[#FBF7E9] text-[#263326]">
-        <Navbar onTryApp={handleTryApp} />
+        <Navbar />
 
         <main>
-          <Hero onTryApp={handleTryApp} onSelectPreview={handleSelectHeroPreview} />
+          <Hero onSelectPreview={handleSelectHeroPreview} />
           <ProblemSection />
           <AboutSection />
           <FeaturesSection />
           <HowItWorks />
           <AppPreview activeTab={previewTab} onChangeTab={setPreviewTab} />
-          <CTASection onTryApp={handleTryApp} />
+          <CTASection />
         </main>
 
         <Footer />
-
-        <AppLaunchModal
-          open={launchModalOpen}
-          onClose={() => setLaunchModalOpen(false)}
-          onGoToPreview={() => handleSelectHeroPreview('beranda')}
-        />
 
         {showBackToTop && (
           <button
