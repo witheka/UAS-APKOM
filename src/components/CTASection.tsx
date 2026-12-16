@@ -9,11 +9,6 @@ const CTA_IMAGE_SRC = '/src/assets/images/cta_campus_growth_1796739235758.jpg';
 export function CTASection() {
   const [imgError, setImgError] = useState(false);
 
-  const scrollToFeatures = () => {
-    const el = document.getElementById('fitur');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <section
       id="coba-aplikasi"
@@ -63,13 +58,6 @@ export function CTASection() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
-              <button
-                type="button"
-                onClick={scrollToFeatures}
-                className="inline-flex min-h-[50px] items-center justify-center rounded-xl border border-[#FBF7E9]/35 px-7 py-3.5 text-base font-semibold text-[#FBF7E9] hover:bg-[#FBF7E9]/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5E99A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#173F20]"
-              >
-                Jelajahi Fitur
-              </button>
             </div>
           </motion.div>
 
